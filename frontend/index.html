@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rota — seu agente de viagens</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/">✳ <span>rota<span class="brand-dot">.</span></span></a><span class="top-note">SUA PRÓXIMA HISTÓRIA COMEÇA AQUI</span><span class="demo">● DEMONSTRAÇÃO</span><span id="account" hidden><span id="account-email"></span> <button id="logout" type="button">Sair</button></span></header>
+  <section id="login" class="login" hidden>
+    <div class="eyebrow">✦ SEU ASSISTENTE DE VIAGENS</div>
+    <h1>Entre para planejar sua viagem</h1>
+    <p>Enviaremos um código de acesso para o seu e-mail. Não é necessário criar uma senha.</p>
+    <form id="login-form">
+      <label for="login-email">E-mail</label>
+      <input id="login-email" type="email" autocomplete="email" required maxlength="254">
+      <button id="request-code" type="submit">Enviar código</button>
+    </form>
+    <form id="code-form" hidden>
+      <label for="login-code">Código de seis dígitos</label>
+      <input id="login-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+      <button id="verify-code" type="submit">Entrar</button>
+    </form>
+    <p id="login-status" role="status" aria-live="polite"></p>
+  </section>
+  <main class="layout" hidden>
+    <aside class="sidebar">
+      <div id="sidebar-resizer" class="sidebar-resizer" role="separator" aria-label="Redimensionar histórico" aria-orientation="vertical" aria-valuemin="180" aria-valuemax="400" aria-valuenow="225" tabindex="0"></div>
+      <div class="sidebar-head"><span>SEU ESPAÇO</span><span>✦</span></div>
+      <button id="new-chat" class="new-chat"><span>＋</span> Nova conversa</button>
+      <div class="section-title">HISTÓRICO <span id="history-count">0</span></div>
+      <nav id="history" aria-label="Histórico de conversas"></nav>
+      <div class="sidebar-footer"><span class="compass">✳</span><div><strong>Boas viagens!</strong><small>Planeje com tranquilidade.</small></div></div>
+    </aside>
+    <section class="conversation">
+      <div class="conversation-heading"><div><div class="eyebrow">✦ SEU ASSISTENTE DE VIAGENS</div><h1>Vamos planejar <em>algo incrível?</em></h1><p>Uma conversa, muitas possibilidades. Conte para onde quer ir.</p></div><div class="stamp">✈<span>PRÓXIMA<br>PARADA</span></div></div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="empty" class="empty"><div class="empty-icon">✈</div><h2>Sua viagem começa aqui.</h2><p>Voos, hospedagem, carros e muito mais.<br>Nossos especialistas planejam tudo com você.</p><div class="suggestions"><button data-prompt="Quero planejar voos e hotel para uma viagem.">✈ Voos e hotel</button><button data-prompt="Quero alugar um carro para minha viagem.">♧ Alugar um carro</button><button data-prompt="Quais serviços adicionais devo considerar na minha viagem?">✦ Serviços adicionais</button></div></div>
+      <form id="chat-form" class="composer"><label for="message" class="sr-only">Sua mensagem</label><textarea id="message" rows="1" maxlength="4000" placeholder="Conte um pouco sobre a sua viagem..."></textarea><button type="submit" id="send" aria-label="Enviar mensagem">➜</button></form>
+      <div class="disclaimer">DEMONSTRAÇÃO · SEM RESERVAS OU CONSULTAS EM TEMPO REAL</div>
+    </section>
+    <aside class="details">
+      <div id="details-resizer" class="details-resizer" role="separator" aria-label="Redimensionar painel de detalhes" aria-orientation="vertical" aria-valuemin="260" aria-valuemax="600" aria-valuenow="340" tabindex="0"></div>
+      <div class="section-title">POR TRÁS DA VIAGEM <span>✦</span></div>
+      <h2>O caminho do seu pedido</h2><p class="details-copy">Acompanhe os especialistas envolvidos na última resposta.</p>
+      <button id="flow" class="flow" aria-label="Ver probabilidades das rotas">
+        <div class="flow-grid"><div class="flow-node traveler"><span>☺</span> VOCÊ</div><div class="flow-line"></div><div class="flow-node orchestrator"><span>✳</span> ORQUESTRADOR</div><div class="flow-line"></div><div class="route-nodes" id="route-nodes"></div></div>
+        <div class="flow-caption"><span><i></i> ROTA UTILIZADA</span><span>VER DETALHES ↗</span></div>
+      </button>
+      <div class="cart-title"><div><div class="section-title">SUAS ESCOLHAS</div><h2>Meu plano de viagem <span>✳</span></h2></div><span id="cart-count" class="count">0</span></div>
+      <div id="cart" class="cart"></div><p class="cart-note">Os itens são apenas sugestões aceitas. Nenhuma reserva foi realizada.</p>
+    </aside>
+  </main>
+  <dialog id="decision-dialog"><div class="dialog-heading"><div><div class="eyebrow">MICROSOFT DECISION</div><h2>Detalhes das rotas</h2></div><button id="close-dialog" aria-label="Fechar">×</button></div><p>Probabilidade de cada especialidade ser necessária. O limite de 50% é ilustrativo e não calibrado; a rota principal também é incluída.</p><div id="probabilities"></div></dialog>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

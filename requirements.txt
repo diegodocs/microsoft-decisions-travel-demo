@@ -1,0 +1,10 @@
+azure-ai-agentserver-responses>=1.0.0b7,<2
+azure-ai-projects>=2.3.0,<3
+azure-identity>=1.20.0,<2
+openai>=2,<3
+starlette>=0.46,<2
+uvicorn>=0.30,<1
+PyJWT>=2.8,<3
+azure-communication-email>=1.0,<2
+psycopg[binary]>=3.2,<4
+certifi>=2024.2

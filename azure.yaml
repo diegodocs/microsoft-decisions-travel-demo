@@ -1,0 +1,49 @@
+name: foundry-orchestration-demo
+
+requiredVersions:
+  azd: ">=1.36.0"
+  extensions:
+    azure.ai.agents: ">=1.0.0-beta.20"
+    azure.ai.projects: ">=1.0.0-beta.14"
+
+services:
+  ai-project:
+    host: azure.ai.project
+    deployments:
+      - name: decision-1-1
+        model:
+          format: Microsoft
+          name: Microsoft-Decision-1.1
+          version: "1"
+        sku:
+          name: GlobalStandard
+          capacity: 1
+      - name: gpt-5
+        model:
+          format: OpenAI
+          name: gpt-5
+          version: "2025-08-07"
+        sku:
+          name: GlobalStandard
+          capacity: 10
+  orchestration-demo:
+    host: azure.ai.agent
+    project: .
+    language: docker
+    uses:
+      - ai-project
+    kind: hosted
+    name: orchestration-demo
+    description: Routes travel requests to specialist agents.
+    startupCommand: python main.py
+    protocols:
+      - protocol: responses
+        version: 2.0.0
+    env:
+      DECISION_MODEL_DEPLOYMENT: decision-1-1
+      CHAT_MODEL_DEPLOYMENT: gpt-5
+      PYTHONNOUSERSITE: "1"
+    container:
+      resources:
+        cpu: "1"
+        memory: 2Gi
